@@ -3,14 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mehedi Hasan | Digital Marketer & Developer</title>
-    <!-- FontAwesome for Icons -->
+    <title>Mehedi Hasan | Digital Marketer</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-        
-        /* === Base Reset === */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        /* === বেসিক সেটআপ ও কালার === */
+        :root {
+            --bg-color: #0f1015;
+            --sidebar-bg: #16161f;
+            --card-bg: #1a1a24;
+            --text-color: #ffffff;
+            --text-gray: #a0a0a0;
+            --primary-color: #00ffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -20,395 +28,456 @@
         }
 
         body {
-            background-color: #0f172a; /* গাঢ় নীল/কালো ব্যাকগ্রাউন্ড */
-            color: #f1f5f9;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             overflow-x: hidden;
         }
 
-        /* === Navigation Bar === */
-        nav {
+        /* === মোবাইল হেডার === */
+        header {
+            background: var(--sidebar-bg);
+            padding: 15px 20px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
             position: fixed;
             width: 100%;
             top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #1e293b;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 700;
-            color: #38bdf8; /* স্কাই ব্লু কালার */
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #f1f5f9;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links li a {
-            color: #f1f5f9;
-            text-decoration: none;
-            font-size: 16px;
-            transition: 0.3s;
-        }
-
-        .nav-links li a:hover {
-            color: #38bdf8;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
 
         .menu-btn {
-            display: none;
             font-size: 24px;
-            color: #f1f5f9;
             cursor: pointer;
+            margin-right: 15px;
+            color: var(--primary-color);
         }
 
-        /* === Scroll Animation Classes === */
-        .hidden {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s ease;
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
         }
 
-        .show {
-            opacity: 1;
-            transform: translateY(0);
+        /* === সাইডবার (Sidebar) === */
+        .sidebar {
+            position: fixed;
+            left: -280px; /* শুরুতে মোবাইলে লুকানো থাকবে */
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            z-index: 1000;
+            transition: left 0.4s ease;
+            padding: 20px;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+            overflow-y: auto;
         }
 
-        /* === General Section Style === */
+        .sidebar.active {
+            left: 0; /* বাটনে চাপলে মেনু আসবে */
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header h3 {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .close-btn {
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff004f;
+            transition: 0.3s;
+        }
+        
+        .close-btn:hover { transform: scale(1.2); }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            color: var(--text-gray);
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-links li a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background: #222230;
+            color: var(--primary-color);
+            padding-left: 20px;
+        }
+
+        /* === সেকশন ও স্ক্রল এনিমেশন === */
         section {
-            padding: 100px 8% 50px;
+            padding: 80px 5%;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            opacity: 0; /* স্ক্রল এনিমেশনের জন্য লুকানো */
+            transform: translateY(40px);
+            transition: all 1s ease-out;
         }
 
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            margin-bottom: 50px;
-            color: #f1f5f9;
+        section.show-sec {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        .section-title span {
-            color: #38bdf8;
+        h2 {
+            font-size: 30px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            position: relative;
+            display: inline-block;
+            color: #fff;
         }
 
-        /* === Hero Section === */
-        #home {
-            align-items: center;
-            text-align: center;
-            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
-        }
-
-        .hero-text h1 {
-            font-size: 50px;
-            margin-bottom: 15px;
-        }
-
-        .hero-text h1 span {
-            color: #38bdf8;
-        }
-
-        .hero-text p {
-            font-size: 18px;
-            color: #94a3b8;
-            max-width: 600px;
-            margin: 0 auto 30px;
-            line-height: 1.6;
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px;
         }
 
         .btn {
-            padding: 12px 30px;
-            background: #38bdf8;
-            color: #0f172a;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 25px;
-            transition: 0.3s;
             display: inline-block;
-        }
-
-        .btn:hover {
-            background: #0284c7;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #ff00cc, #333399);
             color: #fff;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
-        }
-
-        /* === Skills Section === */
-        #skills {
-            background-color: #111827;
-        }
-
-        .skills-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .skill-box {
-            background: #1e293b;
-            padding: 20px 40px;
-            border-radius: 10px;
-            text-align: center;
-            font-size: 18px;
+            text-decoration: none;
+            border-radius: 30px;
             font-weight: 600;
-            border: 1px solid #334155;
+            margin-top: 20px;
             transition: 0.3s;
+            border: none;
             cursor: pointer;
         }
 
-        .skill-box i {
-            font-size: 30px;
-            color: #38bdf8;
-            display: block;
-            margin-bottom: 10px;
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 0, 204, 0.4);
         }
 
-        .skill-box:hover {
-            transform: translateY(-10px);
-            border-color: #38bdf8;
-            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+        /* === Home Section === */
+        #home { padding-top: 120px; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+        .hero-content h1 { font-size: 45px; line-height: 1.2; }
+        .hero-content h1 span { color: var(--primary-color); }
+        .typing-text { color: #ff00cc; font-size: 24px; margin-top: 15px; }
+        .hero-img img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 5px solid #222230; padding: 10px; box-shadow: 0 0 20px rgba(0,255,255,0.2); }
+
+        /* === About Section === */
+        #about h3 { color: var(--primary-color); margin-bottom: 15px; }
+        #about p { color: var(--text-gray); line-height: 1.8; margin-bottom: 15px; font-size: 16px; }
+
+        /* === Skills Section & Animation === */
+        .skills-container { max-width: 700px; width: 100%; }
+        .skill { margin-bottom: 25px; }
+        .skill-name { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 10px; font-size: 16px; }
+        .skill-name span { color: var(--primary-color); font-weight: 600; }
+        .skill-bar { width: 100%; height: 12px; background: #222230; border-radius: 10px; overflow: hidden; }
+        .skill-fill { 
+            height: 100%; 
+            border-radius: 10px; 
+            width: 0; /* শুরুতে জিরো থাকবে, JS দিয়ে এনিমেশন হবে */
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1); 
         }
 
-        /* === Projects Section === */
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
+        /* === Services & Portfolio Grid === */
+        .service-cards, .portfolio-grid, .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card, .stat-box { background: var(--card-bg); padding: 30px; border-radius: 15px; transition: 0.3s; text-align: center; border: 1px solid #2a2a35; }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary-color); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .card img { max-width: 70px; margin-bottom: 20px; }
+        .card h3 { color: #fff; margin-bottom: 15px; }
+        .card p { color: var(--text-gray); font-size: 14px; line-height: 1.6; }
+        
+        .portfolio-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; transition: 0.3s; }
+        .portfolio-grid img:hover { transform: scale(1.05); }
 
-        .project-card {
-            background: #1e293b;
-            padding: 20px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-
-        .project-card h3 {
-            color: #38bdf8;
-            margin-bottom: 10px;
-            font-size: 22px;
-        }
-
-        .project-card p {
-            color: #cbd5e1;
-            font-size: 15px;
-            line-height: 1.6;
-        }
+        /* === Marketplaces & Stats === */
+        .marketplaces { display: flex; gap: 15px; margin: 30px 0 50px; flex-wrap: wrap; }
+        .mp-btn { padding: 10px 25px; background: var(--card-bg); border: 1px solid #333; border-radius: 30px; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--text-gray); }
+        .stat-box h3 { font-size: 40px; color: var(--primary-color); margin-bottom: 10px; }
+        .stat-box p { color: var(--text-gray); text-transform: uppercase; font-size: 14px; letter-spacing: 1px; }
 
         /* === Contact Section === */
-        #contact {
-            background-color: #111827;
-            align-items: center;
-        }
-
-        .contact-content {
-            text-align: center;
-            max-width: 600px;
-        }
+        #contact { background: #13141a; }
+        form { display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin-bottom: 40px; }
+        form input, form textarea { width: 100%; padding: 15px; background: var(--card-bg); border: 1px solid #333; color: #fff; border-radius: 8px; outline: none; transition: 0.3s; font-size: 15px; }
+        form input:focus, form textarea:focus { border-color: var(--primary-color); }
+        .contact-info p { color: var(--text-gray); margin-bottom: 10px; }
         
-        .contact-content p {
-            color: #94a3b8;
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
+        .social-links { margin-top: 30px; display: flex; gap: 15px; }
+        .social-links a { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; background: var(--card-bg); border-radius: 50%; color: #fff; text-decoration: none; transition: 0.3s; font-size: 18px; }
+        .social-links a:hover { background: var(--primary-color); color: #000; transform: translateY(-5px); }
 
-        .social-icons {
-            margin-top: 20px;
-        }
+        footer { text-align: center; padding: 25px; background: var(--sidebar-bg); border-top: 1px solid #222; color: var(--text-gray); }
 
-        .social-icons a {
-            display: inline-block;
-            background: #1e293b;
-            color: #38bdf8;
-            width: 50px;
-            height: 50px;
-            line-height: 50px;
-            border-radius: 50%;
-            font-size: 20px;
-            margin: 0 10px;
-            transition: 0.3s;
-            text-decoration: none;
+        /* === Desktop View === */
+        @media(min-width: 992px) {
+            header { display: none; }
+            .sidebar { left: 0; }
+            .close-btn { display: none; }
+            section, footer { margin-left: 280px; padding: 100px 8%; }
         }
-
-        .social-icons a:hover {
-            background: #38bdf8;
-            color: #0f172a;
-            transform: scale(1.1);
-        }
-
-        /* === Footer === */
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #0f172a;
-            border-top: 1px solid #1e293b;
-            color: #64748b;
-        }
-
-        /* === Mobile Responsive === */
-        @media (max-width: 768px) {
-            .menu-btn {
-                display: block;
-            }
-            .nav-links {
-                position: absolute;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                background: #0f172a;
-                flex-direction: column;
-                align-items: center;
-                padding: 20px 0;
-                transition: 0.4s;
-            }
-            .nav-links.active {
-                left: 0;
-            }
-            .hero-text h1 {
-                font-size: 36px;
-            }
-            section {
-                padding: 80px 5% 40px;
-            }
+        @media(max-width: 768px) {
+            .hero-img img { width: 100%; max-width: 300px; height: auto; }
+            #home { justify-content: center; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav>
-        <a href="#" class="logo">Mehedi<span>.</span></a>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <div class="menu-btn" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </div>
-    </nav>
+    <!-- Header & Sidebar -->
+    <header>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        <div class="logo">Mehedi</div>
+    </header>
 
-    <!-- Home / Hero Section -->
-    <section id="home">
-        <div class="hero-text hidden">
-            <h1>Hi, I'm <span>Mehedi Hasan</span></h1>
-            <p>I am a Digital Marketer and Creative Developer. I create engaging content, run successful campaigns, and build modern websites.</p>
-            <a href="#contact" class="btn">Let's Talk</a>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Digital Marketer</h3>
+            <i class="fas fa-times close-btn"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-user"></i> About Me</a></li>
+            <li><a href="#skills"><i class="fas fa-laptop-code"></i> Skills</a></li>
+            <li><a href="#services"><i class="fas fa-cog"></i> Services</a></li>
+            <li><a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hi!<br>I'm <span>Mehedi Hasan</span>,</h1>
+            <h2 class="typing-text">Professional Digital Marketer ✍️</h2>
+            <a href="#" class="btn"><i class="fas fa-arrow-down"></i> RESUME</a>
+        </div>
+        <div class="hero-img">
+            <!-- আপনার ছবি এখানে দিন -->
+            <img src="your-image.jpg" alt="Mehedi Hasan"> 
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about">
-        <h2 class="section-title hidden">About <span>Me</span></h2>
-        <div class="hero-text hidden">
-            <p>I specialize in digital marketing strategies, video editing, and front-end development. I love blending creativity with technology to build brands and digital experiences that stand out.</p>
+    <section id="about" class="about">
+        <h2>ABOUT ME</h2>
+        <h3>🚀 Mehedi Hasan - Digital Marketing Expert 🚀</h3>
+        <p>Welcome to my Portfolio web site! I am Mehedi Hasan, a seasoned Digital Marketing professional with a wealth of experience in Facebook, Instagram, LinkedIn, SEO, YouTube, and Email Marketing...</p>
+        <p>I specialize in guiding clients on maintaining a competitive edge in their industries...</p>
+        <a href="#" class="btn"><i class="fas fa-arrow-down"></i> DOWNLOAD CV</a>
+        <div class="about-illustration">
+            <img src="about-image.png" alt="About Illustration" style="display:none;">
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills">
-        <h2 class="section-title hidden">My <span>Skills</span></h2>
+    <section id="skills" class="skills-section">
+        <h2>SKILLS</h2>
         <div class="skills-container">
-            <div class="skill-box hidden">
-                <i class="fa-solid fa-bullhorn"></i>
-                Digital Marketing
+            <div class="skill">
+                <div class="skill-name">SEO <span>70%</span></div>
+                <!-- Inline style data-width যুক্ত করা হয়েছে এনিমেশনের জন্য -->
+                <div class="skill-bar"><div class="skill-fill" data-width="70%" style="background: linear-gradient(90deg, #ff00cc, #333399);"></div></div>
             </div>
-            <div class="skill-box hidden">
-                <i class="fa-solid fa-code"></i>
-                Web Development
+            <div class="skill">
+                <div class="skill-name">Social media Marketing & promotion <span>80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="80%" style="background: linear-gradient(90deg, #ff9933, #66ccff);"></div></div>
             </div>
-            <div class="skill-box hidden">
-                <i class="fa-solid fa-video"></i>
-                Video Editing
+            <div class="skill">
+                <div class="skill-name">Email Marketing <span>80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="80%" style="background: linear-gradient(90deg, #ff00cc, #333399);"></div></div>
             </div>
-            <div class="skill-box hidden">
-                <i class="fa-solid fa-pen-nib"></i>
-                Graphic Design
+            <div class="skill">
+                <div class="skill-name">Youtube SEO <span>85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="85%" style="background: linear-gradient(90deg, #00ffff, #0000ff);"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">Ads campaign <span>90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="90%" style="background: linear-gradient(90deg, #ff00ff, #800080);"></div></div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2 class="section-title hidden">My <span>Projects</span></h2>
-        <div class="projects-container">
-            <div class="project-card hidden">
-                <h3>Social Media Campaign</h3>
-                <p>Designed and managed a highly engaging social media campaign that increased client sales by 40%.</p>
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>what can i do</h2>
+        <div class="service-cards">
+            <div class="card">
+                <img src="seo-img.png" alt="SEO">
+                <h3>Search engine Optimization</h3>
+                <p>Keyword Research, One page SEO, Off page SEO, Website Backlink, Content SEO...</p>
             </div>
-            <div class="project-card hidden">
-                <h3>Promotional Videos</h3>
-                <p>Created stunning promotional videos using CapCut and Adobe Express for e-commerce brands.</p>
+            <div class="card">
+                <img src="smm-img.png" alt="SMM">
+                <h3>Social meida Marketing & promotion</h3>
+                <p>Facebook Marketing, Instagram Marketing, Twitter Marketing, LinkedIn Marketing...</p>
             </div>
-            <div class="project-card hidden">
-                <h3>Portfolio Website</h3>
-                <p>Built a modern, responsive, and animated portfolio website using HTML, CSS, and JavaScript.</p>
+            <div class="card">
+                <img src="email-img.png" alt="Email Marketing">
+                <h3>Email Marketing</h3>
+                <p>Niche Location targeted email collection, MailChimp Email collection, Check collected valid email...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio & Stats Section -->
+    <section id="portfolio" class="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <!-- পোর্টফোলিও ইমেজ এখানে দিন -->
+            <img src="port1.jpg" alt="Portfolio 1" style="background: #222;">
+            <img src="port2.jpg" alt="Portfolio 2" style="background: #222;">
+            <img src="port3.jpg" alt="Portfolio 3" style="background: #222;">
+        </div>
+
+        <br><br>
+        <h2>Market place</h2>
+        <div class="marketplaces">
+            <span class="mp-btn upwork">upwork</span>
+            <span class="mp-btn fiverr">fiverr</span>
+            <span class="mp-btn seoclerks">seoclerks</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3 class="counter" data-target="1">0</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="counter" data-target="10">0</h3>
+                <p>Completed Projects</p>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
-        <h2 class="section-title hidden">Contact <span>Me</span></h2>
-        <div class="contact-content hidden">
-            <p>Have a project in mind or want to collaborate? Feel free to reach out to me via social media or email!</p>
-            <div class="social-icons">
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-github"></i></a>
-                <a href="#"><i class="fa-solid fa-envelope"></i></a>
-            </div>
+    <section id="contact" class="contact">
+        <h2>CONTACT ME</h2>
+        <form>
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Message" rows="5" required></textarea>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> SEND MESSAGE</button>
+        </form>
+
+        <div class="contact-info">
+            <img src="contact-icon.png" alt="" style="display:none;">
+            <h3 style="color:var(--primary-color); margin-bottom: 5px;">Mehedi Hasan</h3>
+            <p>Netrokona-2400, Mymensingh, Bangladesh.</p>
+            <p>+8801820232076 | +8801738592385</p>
+            <p>sakibalmehedi23@gmail.com</p>
+        </div>
+
+        <div class="social-links">
+            <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="skype"><i class="fab fa-skype"></i></a>
+            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Mehedi Hasan. All Rights Reserved.</p>
+        <p>Copyright © 2026 Mehedi</p>
     </footer>
 
-    <!-- JavaScript for Animations and Mobile Menu -->
+    <!-- JavaScript (এনিমেশন ও মেনু ফাংশনের জন্য) -->
     <script>
-        // Mobile Menu Toggle
-        function toggleMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            navLinks.classList.toggle('active');
-        }
+        // ১. সাইডবার মেনু ওপেন ও ক্লোজ করার কোড
+        const menuBtn = document.querySelector('.menu-btn');
+        const closeBtn = document.querySelector('.close-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const navLinks = document.querySelectorAll('.nav-links li a');
 
-        // Scroll Animation Logic (Intersection Observer)
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active'); // মেনু থেকে ক্লিক করলে সাইডবার বন্ধ হবে
             });
         });
 
-        const hiddenElements = document.querySelectorAll('.hidden');
-        hiddenElements.forEach((el) => observer.observe(el));
+        // ২. স্ক্রল করলে সেকশন ভেসে ওঠা এবং স্কিল ও কাউন্টার এনিমেশন
+        const observerOptions = { threshold: 0.2 }; // সেকশনের ২০% দেখা গেলে এনিমেশন শুরু হবে
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    // সেকশন ভেসে ওঠা
+                    entry.target.classList.add('show-sec');
+                    
+                    // স্কিল বার এনিমেশন (0% থেকে নির্দিষ্ট পার্সেন্টেজে যাবে)
+                    if(entry.target.id === 'skills') {
+                        const skillFills = document.querySelectorAll('.skill-fill');
+                        skillFills.forEach(bar => {
+                            const targetWidth = bar.getAttribute('data-width');
+                            bar.style.width = targetWidth; // এখানে উইডথ সেট করা হচ্ছে
+                        });
+                    }
+
+                    // স্ট্যাট কাউন্টার এনিমেশন (0 থেকে নির্দিষ্ট সংখ্যায় যাবে)
+                    if(entry.target.id === 'portfolio') {
+                        const counters = document.querySelectorAll('.counter');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            let count = 0;
+                            const updateCount = () => {
+                                const speed = target / 50; 
+                                if(count < target) {
+                                    count += speed;
+                                    counter.innerText = Math.ceil(count);
+                                    setTimeout(updateCount, 40);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCount();
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // সব সেকশনকে অবজার্ভারের সাথে যুক্ত করা
+        document.querySelectorAll('section').forEach(sec => {
+            observer.observe(sec);
+        });
     </script>
 </body>
 </html>
