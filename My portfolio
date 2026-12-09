@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehedi Hasan | Digital Marketer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* Header & Sidebar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #1a1a1a;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        .menu-btn i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100vh;
+            background: #004d40;
+            padding: 20px;
+            transition: 0.3s ease;
+            z-index: 999;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .close-btn {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        .nav-links li {
+            list-style: none;
+            margin: 20px 0;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        /* Common Section */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: white;
+            color: black;
+        }
+        /* Home Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .hero h1 {
+            font-size: 40px;
+        }
+        .hero .typing-text {
+            font-size: 20px;
+            color: #ff9900;
+            margin-bottom: 20px;
+        }
+        .hero-img img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            margin-top: 30px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        /* Skills */
+        .skill {
+            margin-bottom: 20px;
+        }
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .skill-bar {
+            background: #333;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+        /* Services */
+        .service-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+        /* Portfolio & Stats */
+        .portfolio-grid {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .portfolio-grid img {
+            width: 300px;
+            border-radius: 5px;
+        }
+        .marketplaces {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .mp-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: white;
+        }
+        .upwork { background: #14a800; }
+        .fiverr { background: #00b22d; }
+        .seoclerks { background: #007bff; }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+        }
+        .stat-box {
+            text-align: center;
+        }
+        .stat-box h3 {
+            font-size: 40px;
+            color: #00ffff;
+            border-top: 2px solid #00ffff;
+            border-bottom: 2px solid #00ffff;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50%;
+        }
+        /* Contact */
+        form input, form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: transparent;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+        }
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .social-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            color: white;
+            line-height: 40px;
+            border-radius: 50%;
+            margin: 0 5px;
+            font-size: 18px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Sidebar -->
+    <header>
+        <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        <div class="logo">Mehedi</div>
+    </header>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Digital Marketer</h3>
+            <i class="fas fa-times close-btn"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-user"></i> About Me</a></li>
+            <li><a href="#skills"><i class="fas fa-laptop-code"></i> Skills</a></li>
+            <li><a href="#services"><i class="fas fa-cog"></i> Services</a></li>
+            <li><a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hi!<br>I'm <span>Mehedi Hasan</span>,</h1>
+            <h2 class="typing-text">Professional Digital Marketer ✍️</h2>
+            <a href="#" class="btn"><i class="fas fa-arrow-down"></i> RESUME</a>
+        </div>
+        <div class="hero-img">
+            <!-- আপনার প্রোফাইল ছবি এখানে দিন -->
+            <img src="profile.jpg" alt="Mehedi Hasan"> 
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>ABOUT ME</h2>
+        <h3 style="text-align:center; color:#00ffff; margin-bottom:15px;">🚀 Mehedi Hasan - Digital Marketing Expert 🚀</h3>
+        <p style="text-align:center; color:#ccc;">Welcome to my Portfolio web site! I am Mehedi Hasan, a seasoned Digital Marketing professional with a wealth of experience in Facebook, Instagram, LinkedIn, SEO, YouTube, and Email Marketing...</p>
+        <div style="text-align:center; margin-top:20px;">
+            <a href="#" class="btn"><i class="fas fa-arrow-down"></i> DOWNLOAD CV</a>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <h2>SKILLS</h2>
+        <div class="skills-container">
+            <div class="skill">
+                <div class="skill-name">SEO <span>70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 70%; background: linear-gradient(90deg, #ff00cc, #333399);"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">Social media Marketing & promotion <span>80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 80%; background: linear-gradient(90deg, #ff9933, #66ccff);"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">Email Marketing <span>80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 80%; background: linear-gradient(90deg, #ff00cc, #333399);"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">Youtube SEO <span>85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 85%; background: linear-gradient(90deg, #00ffff, #0000ff);"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">Ads campaign <span>90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="width: 90%; background: linear-gradient(90deg, #ff00ff, #800080);"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>what can i do</h2>
+        <div class="service-cards">
+            <div class="card">
+                <h3>Search engine Optimization</h3>
+                <p>Keyword Research, One page SEO, Off page SEO, Website Backlink, Content SEO...</p>
+            </div>
+            <div class="card">
+                <h3>Social meida Marketing & promotion</h3>
+                <p>Facebook Marketing, Instagram Marketing, Twitter Marketing, LinkedIn Marketing...</p>
+            </div>
+            <div class="card">
+                <h3>Email Marketing</h3>
+                <p>Niche Location targeted email collection, MailChimp Email collection...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <!-- পোর্টফোলিও ইমেজগুলো এখানে দিন -->
+            <img src="portfolio1.jpg" alt="Portfolio Work" style="background:#333; height:200px;">
+            <img src="portfolio2.jpg" alt="Portfolio Work" style="background:#333; height:200px;">
+        </div>
+
+        <h2>Market place</h2>
+        <div class="marketplaces">
+            <span class="mp-btn upwork">upwork</span>
+            <span class="mp-btn fiverr">fiverr.</span>
+            <span class="mp-btn seoclerks">seoclerks</span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3 class="counter" data-target="1">0</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="counter" data-target="10">0</h3>
+                <p>Completed Projects</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>CONTACT ME</h2>
+        <form>
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Subject" required>
+            <textarea placeholder="Message" rows="5" required></textarea>
+            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> SEND MESSAGE</button>
+        </form>
+
+        <div class="contact-info">
+            <h3>Mehedi Hasan</h3>
+            <p>Netrokona-2400, Mymensingh, Bangladesh.</p>
+            <p>+8801820232076 | +8801738592385</p>
+            <p>sakibalmehedi23@gmail.com</p>
+        </div>
+
+        <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-skype"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright © 2026 Mehedi</p>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Sidebar Toggle
+        const menuBtn = document.querySelector('.menu-btn');
+        const closeBtn = document.querySelector('.close-btn');
+        const sidebar = document.querySelector('.sidebar');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.5 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const speed = target / 20; 
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + speed);
+                            setTimeout(updateCount, 50);
+                        } else {
+                            counter.innerText = target + "+";
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+    </script>
+</body>
+</html>
